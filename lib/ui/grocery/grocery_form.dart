@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class GroceryForm extends StatefulWidget {
   const GroceryForm({super.key});
@@ -19,6 +20,11 @@ class _GroceryFormState extends State<GroceryForm> {
   Color get messageColor => isValueValid ? Colors.green : Colors.red;
 
   // TODO Task 2.1 : add the quantity state + its validation (between 5 and 10)
+  bool get isQuantityValid(String value) {
+    final quantity = int.tryParse(value);
+    if(quantity! >= 5 && quantity <= 10) return true;
+    return false
+  }
 
   // TODO Task 2.2 : add the selected category state
 
@@ -57,6 +63,12 @@ class _GroceryFormState extends State<GroceryForm> {
             Text(messageText, style: TextStyle(color: messageColor)),
 
           // TODO Task 2.1 : add the quantity TextField (digits only) + its message
+          TextField(
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(label: const Text("Quantity")),
+            onChanged: onNameChanged,
+          ),
 
           // TODO Task 2.2 : add the category DropdownButton
 
